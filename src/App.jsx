@@ -514,14 +514,14 @@ function HomePage({ navigateTo }) {
           </div>
 
           <div className="timeline">
-            {experienceFull.map((item) => (
-              <article className="timeline-card reveal" key={item.role}>
+            {experienceFull.map((item, idx) => (
+              <article className="timeline-card reveal" key={item.role} style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="timeline-header">
                   <div>
                     <h3>{item.role}</h3>
                     <p>{item.org}</p>
                   </div>
-                  <span>{item.period}</span>
+                  <span className="timeline-period">{item.period}</span>
                 </div>
                 <p className="timeline-desc">{item.description}</p>
               </article>
@@ -695,8 +695,8 @@ function ExperiencePage({ navigateTo }) {
 
       <section className="section">
         <div className="timeline standalone-timeline">
-          {experienceFull.map((item) => (
-            <article className="timeline-card reveal" key={item.role}>
+          {experienceFull.map((item, idx) => (
+            <article className="timeline-card reveal" key={item.role} style={{ animationDelay: `${idx * 0.1}s` }}>
               <div className="timeline-header">
                 <div>
                   <h3>{item.role}</h3>
