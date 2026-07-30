@@ -39,10 +39,10 @@ const experienceFull = [
   {
     role: "Co-Founder",
     org: "Smart Farm Startup",
-    period: "April 2024 – October 2024",
+    period: "2024",
     location: "Tangaza University / Nairobi",
     description:
-      "A student-led startup focused on eco-friendly agricultural initiatives and sustainable food production, combining entrepreneurship with social impact.",
+      "Co-founded a startup focused on eco-friendly agricultural initiatives and sustainable food production, combining entrepreneurship with social impact.",
     points: [
       "Co-founded the venture from concept to execution, identifying a gap in sustainable urban farming and assembling a small cross-functional team.",
       "Led strategic planning sessions to define the startup's mission, target market, crop selection, and go-to-market approach for local communities.",
@@ -90,20 +90,6 @@ const experienceFull = [
 // === FULL EDUCATION (standalone page) ===
 const educationFull = [
   {
-    award: "McKinsey Forward Program",
-    school: "McKinsey & Company (McKinsey.org)",
-    period: "April 2026 – May 2026",
-    link: "https://www.credly.com/badges/0a43abfe-b716-441b-9ae1-bb3643526c55/public_url",
-    description:
-      "A selective online learning program by McKinsey designed to equip early-career professionals with foundational skills in adaptability, problem-solving, digital literacy, and effective communication — preparing participants for the future of work.",
-    highlights: [
-      "Adaptability & Resilience — strategies for thriving in changing work environments",
-      "Problem-Solving — structured thinking and root-cause analysis frameworks",
-      "Digital Skills — data-informed decision-making and digital collaboration tools",
-      "Effective Communication — clarity, influence, and stakeholder engagement",
-    ],
-  },
-  {
     award: "Certificate in Data Science (Applied Data Science Lab)",
     school: "WorldQuant University",
     period: "November 2025 – Present",
@@ -112,7 +98,7 @@ const educationFull = [
     highlights: [
       "Python programming for data manipulation (Pandas, NumPy)",
       "Statistical analysis and hypothesis testing",
-      "Machine learning fundamentals (regression, classification, clustering)",
+      "Machine learning fundamentals (classification)",
       "Data visualization with Matplotlib and Seaborn",
       "Real-world capstone project involving financial data analysis",
     ],
@@ -156,12 +142,14 @@ const skillsByCategory = [
   {
     category: "Data Science & Analytics",
     skills: [
-      "Python & SQL",
+      "Python",
+      "Power BI",
+      "Excel",
+      "SQL",
       "Data Wrangling (Pandas, NumPy)",
       "Machine Learning",
       "Statistical Analysis",
       "Data Visualization",
-      "Financial Data Analysis",
     ],
   },
   {
@@ -198,9 +186,9 @@ const leadershipFull = [
   {
     title: "Co-Founder, Smart Farm Startup",
     org: "Tangaza University",
-    period: "April 2024 – October 2024",
+    period: "2024",
     description:
-      "Founded an eco-friendly agricultural startup from the ground up, leading strategic planning, operations, and financial management. Assembled and led a small cross-functional team through ideation, implementation, and market engagement. Represented the venture at the Tangaza University Sandbox Social Innovation Competition, refining the business model through mentorship and pitch practice.",
+      "Co-founded an eco-friendly agricultural startup from the ground up, leading strategic planning, operations, and financial management. Assembled and led a small cross-functional team through ideation, implementation, and market engagement. Represented the venture at the Tangaza University Sandbox Social Innovation Competition, refining the business model through mentorship and pitch practice.",
   },
   {
     title: "Tangaza University Social Innovation Sandbox Participant",
@@ -240,11 +228,6 @@ const achievementsFull = [
     title: "Social Innovation Competition Finalist",
     description:
       "Participated in the Tangaza University Sandbox Social Innovation Competition (2024), pitching Smart Farm Startup to a panel of judges and receiving mentorship that strengthened the business model, pitch delivery, and go-to-market strategy.",
-  },
-  {
-    title: "McKinsey Forward Program Completion",
-    description:
-      "Successfully completed the McKinsey Forward Program (2026), a selective professional development initiative by McKinsey & Company, earning a Credly-verified digital badge in adaptability, problem-solving, digital skills, and communication.",
   },
 ];
 
@@ -369,7 +352,7 @@ function SiteHeader({ page, navigateTo }) {
           type="button"
           onClick={() => navigateTo("#/")}
         >
-          NWG
+          NAOMI<br />WANJIRU
         </button>
 
         <div className="nav-links">
@@ -470,28 +453,10 @@ function HomePage({ navigateTo }) {
             <aside className="hero-panel reveal">
               <div className="portrait-card">
                 <img
-                  src={heroPortrait}
+                  src={contactPortrait}
                   alt="Portrait of Naomi Wanjiru Gatore"
                   className="portrait-image"
                 />
-              </div>
-
-              <div className="panel-card profile-card">
-                <p className="card-label">Career Objective</p>
-                <p>
-                  HR and Data Science professional with a Second Class Upper
-                  degree in Leadership and Management, currently pursuing a
-                  Certificate in Data Science at WorldQuant University.
-                  Practical experience in HR operations, onboarding, and
-                  employee support at Edmund Rice Centre, combined with growing
-                  expertise in Python, SQL, machine learning, and data
-                  visualization. Skilled in financial management, training
-                  coordination, and community program delivery, with additional
-                  exposure to agri-tech entrepreneurship as Co-Founder of Smart
-                  Farm. Seeking a role where I can apply both my people-first HR
-                  background and analytical data skills to drive informed
-                  decision-making and support organisational growth.
-                </p>
               </div>
 
               <div className="stats-grid">
@@ -503,6 +468,24 @@ function HomePage({ navigateTo }) {
                 ))}
               </div>
             </aside>
+          </div>
+
+          <div className="profile-card-full reveal">
+            <p className="card-label">Career Objective</p>
+            <p>
+              HR and Data Science professional with a Second Class Upper
+              degree in Leadership and Management, currently pursuing a
+              Certificate in Data Science at WorldQuant University.
+              Practical experience in HR operations, onboarding, and
+              employee support at Edmund Rice Centre, combined with growing
+              expertise in Python, SQL, machine learning, and data
+              visualization. Skilled in financial management, training
+              coordination, and community program delivery, with additional
+              exposure to agri-tech entrepreneurship as Co-Founder of Smart
+              Farm. Seeking a role where I can apply both my people-first HR
+              background and analytical data skills to drive informed
+              decision-making and support organisational growth.
+            </p>
           </div>
         </section>
 
@@ -1011,18 +994,22 @@ function ProjectsPage({ navigateTo }) {
                   ))}
                 </div>
               </div>
-              {project.link && (
-                <div className="project-card-footer">
+              <div className="project-card-footer">
+                {project.link ? (
                   <a
-                    className="button secondary"
+                    className="project-link"
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View on GitHub
+                    Check it out<span className="project-link-arrow">👉🏾</span>
                   </a>
-                </div>
-              )}
+                ) : (
+                  <span className="project-link" style={{opacity: 0.5, cursor: 'default'}}>
+                    In progress<span className="project-link-arrow">✨</span>
+                  </span>
+                )}
+              </div>
             </article>
           ))}
         </div>
