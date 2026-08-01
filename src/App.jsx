@@ -266,23 +266,10 @@ const fitRoles = [
 
 const projects = [
   {
-    title: "Financial Analysis Project",
-    description:
-      "A data-driven financial analysis project applying data science techniques to derive insights from financial datasets. Demonstrates proficiency in Python, data manipulation, statistical analysis, and analytical thinking — hosted publicly on GitHub.",
-    link: "https://github.com/Naomi-Gatore/Financial-Analysis-Project",
-    tags: ["Python", "Data Analysis", "Financial Modeling", "pandas"],
-  },
-  {
     title: "Recruitment Funnel Analysis",
     description:
       "A capstone project analysing recruitment pipeline data to identify bottlenecks, drop-off rates, and conversion patterns across hiring stages. Applied data wrangling, exploratory analysis, and visualisation to deliver actionable HR analytics insights.",
     tags: ["Python", "pandas", "Data Visualisation", "HR Analytics", "Capstone"],
-  },
-  {
-    title: "K-Means Clustering Project",
-    description:
-      "Applied unsupervised machine learning using K-Means clustering to segment and profile data, uncovering natural groupings and patterns. Demonstrates proficiency in scikit-learn, feature scaling, and cluster interpretation.",
-    tags: ["Python", "scikit-learn", "Clustering", "Machine Learning", "Capstone"],
   },
   {
     title: "HLMA Project (Ongoing)",
@@ -1031,7 +1018,7 @@ function ProjectsPage({ navigateTo }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section mellow">
         <div className="projects-grid">
           {projects.map((project) => (
             <article className="project-card reveal" key={project.title}>
@@ -1061,7 +1048,7 @@ function ProjectsPage({ navigateTo }) {
                   </a>
                 ) : (
                   <span className="project-link" style={{opacity: 0.5, cursor: 'default'}}>
-                    In progress<span className="project-link-arrow">✨</span>
+                    {/* In progress<span className="project-link-arrow"></span> */}
                   </span>
                 )}
               </div>
