@@ -1,5 +1,4 @@
 import React from "react";
-import heroPortrait from "../Image/deswcsw.png";
 import contactPortrait from "../Image/naomi_.png";
 
 const profile = {
@@ -143,13 +142,17 @@ const skillsByCategory = [
     category: "Data Science & Analytics",
     skills: [
       "Python",
-      "Power BI",
-      "Excel",
       "SQL",
-      "Data Wrangling (Pandas, NumPy)",
-      "Machine Learning",
-      "Statistical Analysis",
-      "Data Visualization",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "Supervised Learning",
+      "Clustering",
+      "Model Explainability (LIME)",
+      "APIs & Web Scraping",
+      "Matplotlib",
+      "Seaborn",
+      "Git & GitHub",
     ],
   },
   {
@@ -231,10 +234,26 @@ const achievementsFull = [
   },
 ];
 
+const leadershipEntrepreneurship = [
+  {
+    title: "Smart Farm Startup",
+    description:
+      "Co-founded an eco-friendly agriculture initiative focused on sustainable food production. Contributed to operational planning, implementation, financial management, and strategic decision-making. The venture participated in the Tangaza University Sandbox Social Innovation Competition (2024).",
+    tags: ["Entrepreneurship", "Sustainability", "Agri-Tech", "Leadership"],
+  },
+  {
+    title: "Tangaza University Sandbox – Social Innovation Competition",
+    description:
+      "Participated in a university-wide innovation competition with Smart Farm Startup, pitching sustainable agricultural solutions to a panel of judges and refining the business model through mentorship and expert feedback. Developed skills in design thinking, pitching, and social enterprise modeling.",
+    period: "2024",
+    tags: ["Innovation", "Pitching", "Social Impact", "Competition"],
+  },
+];
+
 const quickFacts = [
-  { value: "4+", label: "Leadership and work experiences" },
-  { value: "4", label: "Skill categories across HR, data, and leadership" },
-  { value: "3", label: "Data & tech proficiencies" },
+  { value: "3+", label: "Data science projects completed" },
+  { value: "1", label: "Ongoing capstone (HLMA)" },
+  { value: "5+", label: "Leadership & work experiences" },
 ];
 
 const fitRoles = [
@@ -251,20 +270,25 @@ const projects = [
     description:
       "A data-driven financial analysis project applying data science techniques to derive insights from financial datasets. Demonstrates proficiency in Python, data manipulation, statistical analysis, and analytical thinking — hosted publicly on GitHub.",
     link: "https://github.com/Naomi-Gatore/Financial-Analysis-Project",
-    tags: ["Python", "Data Analysis", "Financial Modeling", "Pandas"],
+    tags: ["Python", "Data Analysis", "Financial Modeling", "pandas"],
   },
   {
-    title: "Smart Farm Startup",
+    title: "Recruitment Funnel Analysis",
     description:
-      "Co-founded an eco-friendly agriculture initiative focused on sustainable food production. Contributed to operational planning, implementation, financial management, and strategic decision-making. The venture participated in the Tangaza University Sandbox Social Innovation Competition (2024).",
-    tags: ["Entrepreneurship", "Sustainability", "Agri-Tech", "Leadership"],
+      "A capstone project analysing recruitment pipeline data to identify bottlenecks, drop-off rates, and conversion patterns across hiring stages. Applied data wrangling, exploratory analysis, and visualisation to deliver actionable HR analytics insights.",
+    tags: ["Python", "pandas", "Data Visualisation", "HR Analytics", "Capstone"],
   },
   {
-    title: "Tangaza University Sandbox – Social Innovation Competition",
+    title: "K-Means Clustering Project",
     description:
-      "Participated in a university-wide innovation competition with Smart Farm Startup, pitching sustainable agricultural solutions to a panel of judges and refining the business model through mentorship and expert feedback. Developed skills in design thinking, pitching, and social enterprise modeling.",
-    period: "2024",
-    tags: ["Innovation", "Pitching", "Social Impact", "Competition"],
+      "Applied unsupervised machine learning using K-Means clustering to segment and profile data, uncovering natural groupings and patterns. Demonstrates proficiency in scikit-learn, feature scaling, and cluster interpretation.",
+    tags: ["Python", "scikit-learn", "Clustering", "Machine Learning", "Capstone"],
+  },
+  {
+    title: "HLMA Project (Ongoing)",
+    description:
+      "An active data science project currently in development as part of the WorldQuant University Applied Data Science Lab. Further details will be shared upon completion.",
+    tags: ["Python", "Data Science", "In Progress", "WorldQuant University"],
   },
 ];
 
@@ -482,9 +506,11 @@ function HomePage({ navigateTo }) {
               visualization. Skilled in financial management, training
               coordination, and community program delivery, with additional
               exposure to agri-tech entrepreneurship as Co-Founder of Smart
-              Farm. Seeking a role where I can apply both my people-first HR
-              background and analytical data skills to drive informed
-              decision-making and support organisational growth.
+              Farm. Currently applying data science skills to hands-on
+              capstone projects including Recruitment Funnel Analysis and
+              K-Means Clustering. Seeking a role where I can apply both my
+              people-first HR background and analytical data skills to drive
+              informed decision-making and support organisational growth.
             </p>
           </div>
         </section>
@@ -919,6 +945,35 @@ function LeadershipPage({ navigateTo }) {
             <article className="achievement-card reveal" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Leadership & Entrepreneurship */}
+      <section className="section" style={{ paddingTop: "2.5rem" }}>
+        <div className="section-heading reveal">
+          <p className="eyebrow">Leadership &amp; Entrepreneurship</p>
+          <h2>Ventures built and competitions competed in</h2>
+        </div>
+
+        <div className="projects-grid">
+          {leadershipEntrepreneurship.map((item) => (
+            <article className="project-card reveal" key={item.title}>
+              <div className="project-card-body">
+                <h3>{item.title}</h3>
+                {item.period && (
+                  <span className="project-period">{item.period}</span>
+                )}
+                <p>{item.description}</p>
+                <div className="project-tags">
+                  {item.tags.map((tag) => (
+                    <span className="project-tag" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </article>
           ))}
         </div>
