@@ -5,7 +5,7 @@ const profile = {
   name: "Naomi Wanjiru Gatore",
   title: "HR & Data Science Professional",
   tagline:
-    "Blending people-first HR operations with data science and analytics — skilled in Python, SQL, machine learning, and building systems that support both talent and technology-driven decision-making.",
+    "Blending people-first HR operations with data science and analytics skilled in Python, SQL, machine learning, and building systems that support both talent and technology-driven decision-making.",
   phone: "0743552177",
   email: "naomigatore892@gmail.com",
   location: "Nairobi, Kenya",
@@ -17,7 +17,7 @@ const profile = {
 const strengths = [
   {
     title: "Data Science & Analytics",
-    text: "Currently earning a Certificate in Data Science from WorldQuant University. Proficient in Python, SQL, machine learning, and data visualization — with a hands-on financial analysis project on GitHub.",
+    text: "Currently earning a Certificate in Data Science from WorldQuant University. Proficient in Python, SQL, machine learning, and data visualization with a hands-on financial analysis project on GitHub.",
   },
   {
     title: "HR Operations",
@@ -46,7 +46,7 @@ const experienceFull = [
       "Co-founded the venture from concept to execution, identifying a gap in sustainable urban farming and assembling a small cross-functional team.",
       "Led strategic planning sessions to define the startup's mission, target market, crop selection, and go-to-market approach for local communities.",
       "Managed day-to-day farming operations including soil preparation, planting schedules, irrigation management, and harvest coordination.",
-      "Oversaw financial planning — budgeting for seeds, equipment, and operational costs while tracking expenses against projected revenue.",
+      "Oversaw financial planning budgeting for seeds, equipment, and operational costs while tracking expenses against projected revenue.",
       "Represented the startup at the Tangaza University Sandbox Social Innovation Competition (2024), pitching the business model to a panel of judges.",
       "Incorporated feedback from mentors and judges to refine the business model, improve sustainability practices, and strengthen the value proposition.",
     ],
@@ -78,7 +78,7 @@ const experienceFull = [
       "Supported end-to-end onboarding for new staff including document collection, file creation, induction scheduling, and policy orientation.",
       "Assisted in maintaining up-to-date employee records in both physical and digital formats, ensuring compliance with organizational HR policies.",
       "Responded to day-to-day employee queries related to leave, benefits, and workplace policies, acting as a reliable first point of contact.",
-      "Coordinated learning and development initiatives — scheduling training sessions, booking facilitators, tracking attendance, and gathering post-training feedback.",
+      "Coordinated learning and development initiatives scheduling training sessions, booking facilitators, tracking attendance, and gathering post-training feedback.",
       "Contributed to employee engagement by helping organize team-building activities and wellness check-ins for staff.",
       "Supported the design and delivery of community-based socio-economic empowerment programs targeting families of individuals with special needs.",
       "Liaised with community partners and local stakeholders to facilitate program logistics, resource distribution, and impact tracking.",
@@ -93,7 +93,7 @@ const educationFull = [
     school: "WorldQuant University",
     period: "November 2025 – Present",
     description:
-      "A rigorous, hands-on certificate program covering the end-to-end data science workflow: data wrangling, exploratory analysis, statistical modeling, machine learning, and data visualization — all applied to real-world datasets.",
+      "A rigorous, hands-on certificate program covering the end-to-end data science workflow: data wrangling, exploratory analysis, statistical modeling, machine learning, and data visualization all applied to real-world datasets.",
     highlights: [
       "Python programming for data manipulation (Pandas, NumPy)",
       "Statistical analysis and hypothesis testing",
@@ -108,7 +108,7 @@ const educationFull = [
     period: "August 2021 – November 2024",
     grade: "Second Class Upper Division",
     description:
-      "A comprehensive undergraduate program integrating leadership theory, management practice, ethics, and organizational behaviour — with a focus on developing values-driven leaders for the African context.",
+      "A comprehensive undergraduate program integrating leadership theory, management practice, ethics, and organizational behaviour with a focus on developing values-driven leaders for the African context.",
     highlights: [
       "Organizational Leadership & Governance",
       "Financial Management & Accounting Principles",
@@ -169,8 +169,8 @@ const skillsByCategory = [
   {
     category: "Languages & Communication",
     skills: [
-      "English — Fluent (Written & Spoken)",
-      "Swahili — Fluent (Written & Spoken)",
+      "English Fluent (Written & Spoken)",
+      "Swahili Fluent (Written & Spoken)",
       "Effective Interpersonal Communication",
       "Cross-Cultural Collaboration",
     ],
@@ -251,7 +251,7 @@ const leadershipEntrepreneurship = [
 ];
 
 const quickFacts = [
-  { value: "3+", label: "Data science projects completed" },
+  { value: "1", label: "Data science projects completed" },
   { value: "1", label: "Ongoing capstone (HLMA)" },
   { value: "5+", label: "Leadership & work experiences" },
 ];
@@ -494,8 +494,8 @@ function HomePage({ navigateTo }) {
               coordination, and community program delivery, with additional
               exposure to agri-tech entrepreneurship as Co-Founder of Smart
               Farm. Currently applying data science skills to hands-on
-              capstone projects including Recruitment Funnel Analysis and
-              K-Means Clustering. Seeking a role where I can apply both my
+              projects including Recruitment Funnel Analysis and
+              Humanitarian Labour Market Analysis. Seeking a role where I can apply both my
               people-first HR background and analytical data skills to drive
               informed decision-making and support organisational growth.
             </p>
@@ -506,7 +506,7 @@ function HomePage({ navigateTo }) {
         <section className="section" id="about">
           <div className="section-heading reveal">
             <p className="eyebrow">Professional Focus</p>
-            <h2>Building systems around people — powered by data</h2>
+            <h2>Building systems around people powered by data</h2>
           </div>
 
           <div className="strength-grid">
@@ -624,7 +624,7 @@ function HomePage({ navigateTo }) {
                   <li key={item.title}>
                     <strong>{item.title}</strong>
                     <br />
-                    <span className="list-sub">{item.org} — {item.period}</span>
+                    <span className="list-sub">{item.org} {item.period}</span>
                   </li>
                 ))}
               </ul>
@@ -644,7 +644,7 @@ function HomePage({ navigateTo }) {
             <div className="section-heading">
               <p className="eyebrow">Achievements</p>
               <h2>Highlights worth calling out</h2>
-            </div>
+          </div>
 
             <div className="list-card accent-card">
               <ul>
@@ -664,7 +664,7 @@ function HomePage({ navigateTo }) {
           <h2>See Naomi&apos;s data projects and get in touch</h2>
           <p>
             Browse the projects page to see hands-on work in data science,
-            financial analysis, entrepreneurship, and innovation — or head to
+            financial analysis, entrepreneurship, and innovation or head to
             the contact page for direct outreach.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
@@ -700,7 +700,7 @@ function ExperiencePage({ navigateTo }) {
           <h1>Where HR meets data and leadership</h1>
           <p className="hero-text">
             Three roles spanning human resources, financial management,
-            entrepreneurship, and community development — each building
+            entrepreneurship, and community development each building
             practical skills in operations, strategy, and people-centred work.
           </p>
         </div>
@@ -772,7 +772,7 @@ function EducationPage({ navigateTo }) {
           <p className="hero-text">
             From a Bachelor's degree in Leadership and Management to
             specialised certifications in data science and professional
-            development — paired with a broad skill set spanning HR, analytics,
+            development paired with a broad skill set spanning HR, analytics,
             leadership, and communication.
           </p>
         </div>
@@ -891,7 +891,7 @@ function LeadershipPage({ navigateTo }) {
           <h1>Service beyond the classroom</h1>
           <p className="hero-text">
             A record of leadership across student governance, entrepreneurship,
-            social innovation, and community service — demonstrating
+            social innovation, and community service demonstrating
             accountability, initiative, and a commitment to creating positive
             change.
           </p>
@@ -911,7 +911,7 @@ function LeadershipPage({ navigateTo }) {
               <div className="leadership-card-header">
                 <h3>{item.title}</h3>
                 <span className="leadership-meta">
-                  {item.org} — {item.period}
+                  {item.org} {item.period}
                 </span>
               </div>
               <p>{item.description}</p>
@@ -1013,7 +1013,7 @@ function ProjectsPage({ navigateTo }) {
           <p className="hero-text">
             A selection of projects that showcase Naomi&apos;s blend of data
             science, financial analysis, entrepreneurship, and social innovation
-            — drawn from her CV and public work.
+            drawn from her CV and public work.
           </p>
         </div>
       </section>
@@ -1260,7 +1260,7 @@ function SiteFooter({ navigateTo }) {
           <p className="footer-text">
             A frontend portfolio built from Naomi&apos;s CV to present her
             experience, education, skills, projects, leadership, and contact
-            information in a modern, accessible format — highlighting both her
+            information in a modern, accessible format highlighting both her
             people operations background and growing data science expertise.
           </p>
         </div>
