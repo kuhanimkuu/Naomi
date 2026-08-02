@@ -1,5 +1,7 @@
 import React from "react";
 import contactPortrait from "../Image/naomi_.png";
+import recruitmentFunnelImg from "../Image/recruitment-funnel.jpeg";
+import hlmaImg from "../Image/hlma.jpeg";
 
 const profile = {
   name: "Naomi Wanjiru Gatore",
@@ -268,14 +270,16 @@ const projects = [
   {
     title: "Recruitment Funnel Analysis",
     description:
-      "A capstone project analysing recruitment pipeline data to identify bottlenecks, drop-off rates, and conversion patterns across hiring stages. Applied data wrangling, exploratory analysis, and visualisation to deliver actionable HR analytics insights.",
-    tags: ["Python", "pandas", "Data Visualisation", "HR Analytics", "Capstone"],
+      "A project analysing recruitment pipeline data to identify bottlenecks, drop-off rates, and conversion patterns across hiring stages. Applied data wrangling, exploratory analysis, and visualisation to deliver actionable HR analytics insights.",
+    tags: ["Python", "pandas", "Data Visualisation", "HR Analytics"],
+    image: recruitmentFunnelImg,
   },
   {
-    title: "HLMA Project (Ongoing)",
+    title: "Humanitarian Labour Market",
     description:
-      "An active data science project currently in development as part of the WorldQuant University Applied Data Science Lab. Further details will be shared upon completion.",
-    tags: ["Python", "Data Science", "In Progress", "WorldQuant University"],
+      "A data analytics project examining recruitment patterns across the humanitarian sector. Built on a custom data pipeline (API integrations + web scraping) to collect real job vacancy data, then analysed to uncover employer demand, role trends, geographic distribution, and work arrangement patterns.",
+    tags: ["Python", "Data Analytics", "API Integration", "Web Scraping", "pandas", "Data Pipeline"],
+    image: hlmaImg,
   },
 ];
 
@@ -1022,6 +1026,11 @@ function ProjectsPage({ navigateTo }) {
         <div className="projects-grid">
           {projects.map((project) => (
             <article className="project-card reveal" key={project.title}>
+              {project.image && (
+                <div className="project-card-image">
+                  <img src={project.image} alt={project.title} />
+                </div>
+              )}
               <div className="project-card-body">
                 <h3>{project.title}</h3>
                 {project.period && (

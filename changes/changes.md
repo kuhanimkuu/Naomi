@@ -1,0 +1,3 @@
+Recruitment Funnel Analysis nilimaliza na caption yake utoe hio part  ya capstone ibaki project pekee. Pia ndio hii picha ya hii project   C:\Users\Administrator\Desktop\Naomi\changes\WhatsApp Image 2026-08-01 at 16.08.29.jpeg
+ndio hii picha ya HLMA, this is this image C:\Users\Administrator\Desktop\Naomi\changes\WhatsApp Image 2026-08-01 at 16.33.07.jpeg
+Humanitarian Labour Market: A data analytics project examining recruitment patterns across the humanitarian sector. Built on a custom data pipeline (API integrations + web scraping) to collect real job vacancy data, then analysed to uncover employer demand, role trends, geographic distribution, and work arrangement patterns. Tags: Python Data Analytics API Integration Web Scraping pandas Data Pipeline
