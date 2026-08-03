@@ -254,7 +254,7 @@ const leadershipEntrepreneurship = [
 
 const quickFacts = [
   { value: "1", label: "Data science projects completed" },
-  { value: "1", label: "Ongoing capstone (HLMA)" },
+  { value: "1", label: "Ongoing (HLMA)" },
   { value: "5+", label: "Leadership & work experiences" },
 ];
 
