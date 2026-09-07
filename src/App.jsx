@@ -1053,7 +1053,7 @@ function ProjectsPage({ navigateTo }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Check it out<span className="project-link-arrow">👉🏾</span>
+                    Check it out<span className="project-link-arrow">→</span>
                   </a>
                 ) : (
                   <span className="project-link" style={{opacity: 0.5, cursor: 'default'}}>

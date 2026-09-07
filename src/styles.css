@@ -1,14 +1,16 @@
 :root {
-  --bg: #0d0d0d;
-  --surface: #181818;
-  --surface-hover: #222222;
-  --text: #f5f5f5;
-  --muted: #a0a0a0;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #d4a853;
-  --accent-soft: rgba(212, 168, 83, 0.15);
-  --font-serif: "Georgia", "Times New Roman", serif;
-  --font-sans: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --bg: oklch(16% 0.01 260);
+  --surface: oklch(22% 0.012 260);
+  --surface-hover: oklch(28% 0.014 260);
+  --text: oklch(97% 0.004 260);
+  --muted: oklch(68% 0.015 260);
+  --line: oklch(36% 0.015 260);
+  --accent: oklch(78% 0.17 155);
+  --accent-dim: oklch(48% 0.12 155);
+  --accent-soft: oklch(78% 0.17 155 / 0.15);
+  --ink: oklch(15% 0.02 260);
+  --font-serif: "Unbounded", sans-serif;
+  --font-sans: "Space Grotesk", "Segoe UI", sans-serif;
 }
 
 * {
@@ -68,9 +70,9 @@ button {
 .section.mellow {
   width: min(1120px, calc(100% - 2rem));
   margin: 0 auto;
-  background: rgba(212, 168, 83, 0.02);
+  background: var(--accent-soft);
   padding: 2rem;
-  border-radius: 12px;
+  border-radius: 20px;
 }
 .topbar {
   display: flex;
@@ -162,13 +164,14 @@ main {
 .eyebrow {
   display: inline-block;
   margin: 0 0 0.75rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -177,6 +180,7 @@ h1, h2, h3 {
   font-family: var(--font-serif);
   line-height: 1.15;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 h1 {
@@ -226,50 +230,49 @@ h3 {
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: 0.8rem 1.5rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--text);
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: 5px 5px 0 var(--accent-dim);
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--accent-dim);
 }
 
 .button.primary {
   background: var(--accent);
-  color: #0d0d0d;
+  color: var(--ink);
   border-color: var(--accent);
 }
 
-.button.primary:hover {
-  box-shadow: 0 4px 24px rgba(212, 168, 83, 0.25);
-}
-
 .button.secondary {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--text);
   background: transparent;
   color: var(--text);
-    margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .button.secondary:hover {
   background: var(--surface);
-  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .button.ghost {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--line);
   background: transparent;
   color: var(--muted);
+  box-shadow: none;
 }
 
 .button.ghost:hover {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--text);
+  transform: none;
 }
 
 /* ─── CONTACT INLINE ─── */
@@ -285,7 +288,7 @@ h3 {
 .contact-inline a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(212, 168, 83, 0.3);
+  text-decoration-color: var(--accent-soft);
   text-underline-offset: 0.2rem;
 }
 
@@ -314,14 +317,54 @@ h3 {
 .leadership-card,
 .achievement-card,
 .skill-category-card {
-  border: 1px solid var(--line);
+  border: 3px solid var(--line);
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 20px;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.portrait-card,
+.panel-card,
+.strength-card,
+.timeline-card,
+.education-card,
+.list-card,
+.contact-profile-card,
+.contact-card,
+.project-card,
+.leadership-card,
+.achievement-card,
+.skill-category-card {
+  cursor: default;
+}
+
+.portrait-card:hover,
+.panel-card:hover,
+.strength-card:hover,
+.timeline-card:hover,
+.education-card:hover,
+.list-card:hover,
+.contact-profile-card:hover,
+.contact-card:hover,
+.project-card:hover,
+.leadership-card:hover,
+.achievement-card:hover,
+.skill-category-card:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  border-color: var(--accent);
 }
 
 .portrait-card {
   overflow: hidden;
   min-height: 380px;
+  border: 3px solid var(--text);
+  box-shadow: 8px 8px 0 var(--accent-dim);
+  transform: rotate(1deg);
+}
+
+.portrait-card:hover {
+  transform: rotate(1deg);
+  border-color: var(--text);
 }
 
 .portrait-image,
@@ -334,26 +377,18 @@ h3 {
 
 .panel-card {
   padding: 1.5rem;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.panel-card:hover {
-  border-color: rgba(255, 255, 255, 0.15);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .profile-card {
-  background: linear-gradient(145deg, rgba(212, 168, 83, 0.08), var(--surface));
+  background: var(--surface);
 }
 
 .profile-card-full {
   margin-top: 2rem;
   padding: 2rem;
-  border: 1px solid var(--line);
-  background: linear-gradient(145deg, rgba(212, 168, 83, 0.08), var(--surface));
-  border-radius: 12px;
+  border: 3px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
   animation: rise 0.7s ease both;
 }
 
@@ -434,15 +469,6 @@ h3 {
 .strength-card {
   padding: 1.5rem;
   min-height: 200px;
-  border-top: 3px solid var(--accent);
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.strength-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .strength-card h3 {
@@ -475,30 +501,7 @@ h3 {
 }
 
 .timeline-card {
-  padding: 1.75rem 1.75rem 1.75rem 2rem;
-  border-left: 4px solid var(--accent);
-  position: relative;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.timeline-card:hover {
-  border-left-color: #e0b95e;
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.timeline-card::before {
-  content: '';
-  position: absolute;
-  left: -10px;
-  top: 1.85rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
+  padding: 1.75rem 2rem;
 }
 
 .timeline-header {
@@ -526,7 +529,7 @@ h3 {
   font-size: 0.95rem;
 }
 
-.timeline-header span,
+.timeline-header span:not(.timeline-period):not(.timeline-grade),
 .education-card span {
   color: var(--accent);
   font-weight: 700;
@@ -537,14 +540,16 @@ h3 {
 .timeline-period {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.9rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border: 2.5px solid var(--text);
+  background: var(--accent);
+  color: var(--ink);
   font-weight: 700;
   font-size: 0.82rem;
   white-space: nowrap;
   letter-spacing: 0.02em;
+  transform: rotate(-2deg);
 }
 
 .timeline-desc {
@@ -566,8 +571,11 @@ h3 {
 }
 
 .timeline-location::before {
-  content: '📍';
-  font-size: 0.8rem;
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .timeline-points {
@@ -601,7 +609,7 @@ h3 {
 .timeline-link {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(212, 168, 83, 0.3);
+  text-decoration-color: var(--accent-soft);
   text-underline-offset: 0.18rem;
   transition: text-decoration-color 180ms ease;
 }
@@ -613,10 +621,11 @@ h3 {
 .timeline-grade {
   display: inline-block;
   margin-top: 0.35rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border: 2.5px solid var(--text);
+  background: var(--accent);
+  color: var(--ink);
   font-weight: 700;
   font-size: 0.82rem;
 }
@@ -638,30 +647,7 @@ h3 {
 /* ─── LISTS ─── */
 
 .list-card {
-  padding: 1.5rem 1.5rem 1.5rem 2rem;
-  border-left: 4px solid var(--accent);
-  position: relative;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.list-card:hover {
-  border-left-color: #e0b95e;
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.list-card::before {
-  content: '';
-  position: absolute;
-  left: -10px;
-  top: 1.6rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
+  padding: 1.5rem 2rem;
 }
 
 .list-card ul {
@@ -683,7 +669,8 @@ h3 {
 }
 
 .accent-card {
-  background: linear-gradient(140deg, var(--accent-soft), rgba(255,255,255,0.02));
+  background: var(--surface);
+  border-color: var(--accent);
 }
 
 /* ─── SKILLS ─── */
@@ -699,9 +686,9 @@ h3 {
   align-items: center;
   min-height: 3.5rem;
   padding: 0.9rem 1rem;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   color: var(--text);
   font-weight: 600;
   font-size: 0.9rem;
@@ -710,7 +697,7 @@ h3 {
 }
 
 .skill-pill:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--accent);
 }
 
 .skills-category-grid {
@@ -721,16 +708,7 @@ h3 {
 
 .skill-category-card {
   padding: 1.5rem;
-  border-top: 3px solid var(--accent);
   animation: rise 0.7s ease both;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.skill-category-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .skill-category-card h3 {
@@ -754,30 +732,7 @@ h3 {
 }
 
 .education-card {
-  padding: 1.5rem 1.5rem 1.5rem 2rem;
-  border-left: 4px solid var(--accent);
-  position: relative;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.education-card:hover {
-  border-left-color: #e0b95e;
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.education-card::before {
-  content: '';
-  position: absolute;
-  left: -10px;
-  top: 1.6rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
+  padding: 1.5rem 2rem;
 }
 
 .education-card h3 {
@@ -790,10 +745,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   margin-top: 0.5rem;
-  padding: 0.4rem 0.9rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border: 2.5px solid var(--text);
+  background: var(--accent);
+  color: var(--ink);
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.02em;
@@ -804,7 +760,7 @@ h3 {
 .cta-section {
   padding: 2.5rem;
   text-align: center;
-  background: linear-gradient(180deg, var(--surface), rgba(212, 168, 83, 0.06));
+  background: var(--surface);
 }
 
 .cta-section h2,
@@ -833,31 +789,8 @@ h3 {
 }
 
 .leadership-card {
-  padding: 1.5rem 1.5rem 1.5rem 2rem;
-  border-left: 4px solid var(--accent);
-  position: relative;
+  padding: 1.5rem 2rem;
   animation: rise 0.7s ease both;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.leadership-card:hover {
-  border-left-color: #e0b95e;
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.leadership-card::before {
-  content: '';
-  position: absolute;
-  left: -10px;
-  top: 1.6rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .leadership-card-header {
@@ -886,32 +819,9 @@ h3 {
 }
 
 .achievement-card {
-  padding: 1.5rem 1.5rem 1.5rem 2rem;
-  border-left: 4px solid var(--accent);
-  position: relative;
-  background: linear-gradient(140deg, var(--accent-soft), rgba(255,255,255,0.02));
+  padding: 1.5rem 2rem;
+  border-color: var(--accent);
   animation: rise 0.7s ease both;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-
-.achievement-card:hover {
-  border-left-color: #e0b95e;
-  background: linear-gradient(140deg, rgba(212, 168, 83, 0.2), var(--surface-hover));
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.achievement-card::before {
-  content: '';
-  position: absolute;
-  left: -10px;
-  top: 1.6rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .achievement-card h3 {
@@ -945,16 +855,8 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-top: 3px solid var(--accent);
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  overflow: hidden;
   animation: rise 0.7s ease both;
-}
-
-.project-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .project-card:nth-child(2) { animation-delay: 0.1s; }
@@ -969,7 +871,6 @@ h3 {
   width: 100%;
   height: 200px;
   overflow: hidden;
-  border-radius: 12px 12px 0 0;
 }
 
 .project-card-image img {
@@ -1003,10 +904,11 @@ h3 {
 .project-tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--muted);
   font-weight: 600;
   font-size: 0.78rem;
 }
@@ -1027,7 +929,7 @@ h3 {
 
 .project-link:hover {
   gap: 0.65rem;
-  color: #e0b95e;
+  color: var(--text);
 }
 
 .project-link-arrow {
@@ -1069,9 +971,12 @@ h3 {
 }
 
 .contact-photo-frame {
-  border-radius: 10px;
+  border-radius: 14px;
   overflow: hidden;
   min-height: 380px;
+  border: 3px solid var(--text);
+  box-shadow: 6px 6px 0 var(--accent-dim);
+  transform: rotate(-1deg);
 }
 
 .contact-identity {
@@ -1093,30 +998,7 @@ h3 {
 }
 
 .contact-card {
-  padding: 1.25rem 1.25rem 1.25rem 1.75rem;
-  border-left: 4px solid var(--accent);
-  position: relative;
-  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-}
-
-.contact-card:hover {
-  border-left-color: #e0b95e;
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.contact-card::before {
-  content: '';
-  position: absolute;
-  left: -10px;
-  top: 1.35rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
+  padding: 1.25rem 1.75rem;
 }
 
 .contact-card span {
@@ -1143,12 +1025,13 @@ h3 {
   align-items: center;
   justify-content: center;
   min-height: 2.4rem;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 1.1rem;
+  border-radius: 10px;
+  border: 2px solid var(--line);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  font-weight: 600;
   font-size: 0.85rem;
   transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
@@ -1157,7 +1040,7 @@ h3 {
   transform: translateY(-2px);
   background: var(--surface);
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--accent);
 }
 
 /* ─── STANDALONE PAGES ─── */
